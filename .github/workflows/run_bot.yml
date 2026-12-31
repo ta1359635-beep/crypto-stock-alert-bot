@@ -1,0 +1,27 @@
+name: Crypto Price Alert Bot
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # Har 15 minute baad khud chalega
+  workflow_dispatch: # Manual run button
+
+jobs:
+  check-market:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Dependencies
+        run: pip install requests
+
+      - name: Run Price Alert Bot
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python bot.py
